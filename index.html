@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIMID Transformation Ecosystem | Executive View</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Roboto Condensed', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF6D00', // Sắc cam mạnh mẽ hơn
+                            blue: '#0D47A1', // Xanh dương đậm chất doanh nghiệp
+                            gray: '#ECEFF1',
+                            dark: '#263238'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .phase-connector {
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #E0E0E0;
+            z-index: 0;
+        }
+        .task-row:last-child .phase-connector { display: none; }
+        
+        .consultant-tag { background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
+        .vimid-tag { background: #FFF3E0; color: #E65100; border: 1px solid #FFE0B2; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #B0BEC5; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Top Bar -->
+    <header class="bg-brand-blue text-white shadow-lg z-50 flex-shrink-0 h-16 flex justify-between items-center px-6">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-white rounded flex items-center justify-center text-brand-blue font-bold text-xl">V</div>
+            <div>
+                <h1 class="font-display font-bold text-xl uppercase tracking-wider">VIMID Transformation Hub</h1>
+                <p class="text-[10px] text-gray-300 uppercase tracking-[0.2em]">Powered by BSA Academy Experts</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-6 text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-calendar-day text-brand-orange"></i>
+                <span>Kickoff: <strong>08/12/2025</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-flag-checkered text-green-400"></i>
+                <span>Target Go-Live: <strong>30/04/2026</strong></span>
+            </div>
+            <div class="h-8 w-px bg-blue-700"></div>
+            <div class="flex items-center gap-2">
+                <img src="https://api.dicebear.com/7.x/initials/svg?seed=RG" class="w-8 h-8 rounded-full border-2 border-brand-orange">
+                <div class="leading-tight text-right">
+                    <div class="font-bold">Rosie Hạnh Giang</div>
+                    <div class="text-[10px] text-gray-300">Project Director</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white border-r border-gray-200 flex flex-col shadow-inner z-40">
+            <div class="p-6">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Modules Chiến Lược</h3>
+                <nav class="space-y-1">
+                    <button onclick="switchView('dashboard')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm font-medium bg-brand-orange text-white shadow-md transition-all">
+                        <i class="fa-solid fa-chart-pie w-5 text-center"></i> Tổng Quan (Dashboard)
+                    </button>
+                    <button onclick="switchView('phase3')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all">
+                        <i class="fa-solid fa-dna w-5 text-center"></i> GĐ 3: Năng Lực (Competency)
+                    </button>
+                    <button onclick="switchView('phase4')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all">
+                        <i class="fa-solid fa-sack-dollar w-5 text-center"></i> GĐ 4: Lương 3P (Rewards)
+                    </button>
+                    <button onclick="switchView('phase5')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all">
+                        <i class="fa-solid fa-toolbox w-5 text-center"></i> GĐ 5: Công Cụ (Tools)
+                    </button>
+                    <button onclick="switchView('phase6')" class="nav-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-all">
+                        <i class="fa-solid fa-rocket w-5 text-center"></i> GĐ 6: Go-Live
+                    </button>
+                </nav>
+            </div>
+            
+            <div class="mt-auto p-6 border-t border-gray-100">
+                <div class="bg-gray-50 rounded p-3 text-xs">
+                    <div class="font-bold text-gray-700 mb-1">Key Contact (VIMID)</div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-user text-gray-400"></i> Ms. Mai Anh (PM)
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-crown text-yellow-500"></i> Mr. Trụ (Sponsor)
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-gray-50 p-8">
+            
+            <!-- VIEW: DASHBOARD -->
+            <div id="dashboard" class="view-section animate-fade-in">
+                <h2 class="text-3xl font-display font-bold text-brand-dark mb-6">Trạng Thái Tổng Thể</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-brand-orange">
+                        <div class="text-gray-500 text-xs uppercase font-bold tracking-wider mb-2">Tiến độ tổng thể</div>
+                        <div class="text-4xl font-bold text-brand-dark">15%</div>
+                        <div class="text-xs text-green-600 mt-2"><i class="fa-solid fa-arrow-up"></i> Giai đoạn 1 & 2 hoàn tất</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-brand-blue">
+                        <div class="text-gray-500 text-xs uppercase font-bold tracking-wider mb-2">Nhân sự tham gia</div>
+                        <div class="text-4xl font-bold text-brand-dark">12 + 25</div>
+                        <div class="text-xs text-gray-500 mt-2">12 Tư vấn + 25 Key Person VIMID</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-red-500">
+                        <div class="text-gray-500 text-xs uppercase font-bold tracking-wider mb-2">Rủi ro trọng yếu</div>
+                        <div class="text-4xl font-bold text-red-600">Cao</div>
+                        <div class="text-xs text-gray-500 mt-2">Kháng cự thay đổi từ Sales</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                        <div class="text-gray-500 text-xs uppercase font-bold tracking-wider mb-2">Milestone kế tiếp</div>
+                        <div class="text-xl font-bold text-brand-dark mt-1">Workshop GĐ3</div>
+                        <div class="text-xs text-gray-500 mt-2">Dự kiến: 15/01/2026</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-8">
+                    <h3 class="font-bold text-lg mb-4 text-brand-blue uppercase border-b pb-2">Đội ngũ chuyên gia (Expert Team Allocation)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded bg-orange-100 flex items-center justify-center text-brand-orange font-bold text-xl">D</div>
+                            <div>
+                                <div class="font-bold text-gray-800">Đinh Thị Hồng Duyên</div>
+                                <div class="text-xs text-brand-blue font-bold uppercase">Lead: Competency (GĐ3)</div>
+                                <p class="text-xs text-gray-500 mt-1">Chịu trách nhiệm chính xây dựng Từ điển năng lực & Phỏng vấn Khối Sản xuất.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded bg-blue-100 flex items-center justify-center text-brand-blue font-bold text-xl">T</div>
+                            <div>
+                                <div class="font-bold text-gray-800">Nguyễn Quang Trung</div>
+                                <div class="text-xs text-green-600 font-bold uppercase">Lead: Finance & Rewards (GĐ4)</div>
+                                <p class="text-xs text-gray-500 mt-1">Chịu trách nhiệm Mô hình tài chính, Lương 3P và Mô phỏng ngân sách.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded bg-purple-100 flex items-center justify-center text-purple-600 font-bold text-xl">Y</div>
+                            <div>
+                                <div class="font-bold text-gray-800">Trần Thị Yến</div>
+                                <div class="text-xs text-purple-600 font-bold uppercase">Lead: HR Operations (GĐ5)</div>
+                                <p class="text-xs text-gray-500 mt-1">Phụ trách Quy trình, Mô tả công việc (JD) và Công cụ đánh giá.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PHASE 3 -->
+            <div id="phase3" class="view-section hidden animate-fade-in">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-3xl font-display font-bold text-brand-dark">Giai đoạn 3: Khung Năng Lực (Competency Framework)</h2>
+                        <p class="text-gray-500 mt-2">Mục tiêu: Xây dựng bộ gen chung (DNA) cho VIMID - Từ Văn phòng đến Nhà máy.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-sm font-bold text-brand-orange">Lead: Ms. Hồng Duyên & Ms. Yến</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-100 text-xs font-bold text-gray-500 uppercase">
+                            <tr>
+                                <th class="p-4 border-b">ID</th>
+                                <th class="p-4 border-b">Hạng mục công việc chi tiết (Deep Dive)</th>
+                                <th class="p-4 border-b text-center">RACI (Ai làm gì?)</th>
+                                <th class="p-4 border-b">Kết quả (Deliverables)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <!-- Task 3.1 -->
+                            <tr class="hover:bg-orange-50/50 task-row relative">
+                                <td class="p-4 align-top font-mono text-gray-400">3.1</td>
+                                <td class="p-4 align-top relative">
+                                    <div class="phase-connector"></div>
+                                    <div class="font-bold text-gray-800 mb-1">Xây dựng Từ điển Năng lực Cốt lõi (Core)</div>
+                                    <p class="text-gray-500 text-xs mb-2">Dựa trên 6 giá trị VIMERS. Định nghĩa 5 cấp độ hành vi.</p>
+                                    <div class="text-xs bg-yellow-100 text-yellow-800 inline-block px-2 py-1 rounded">Workshop Focus Group</div>
+                                </td>
+                                <td class="p-4 align-top">
+                                    <div class="flex flex-col gap-2">
+                                        <div class="consultant-tag px-2 py-1 rounded text-xs"><strong>R:</strong> Ms. Duyên (Draft)</div>
+                                        <div class="vimid-tag px-2 py-1 rounded text-xs"><strong>C:</strong> Mr. Trụ (Validate)</div>
+                                    </div>
+                                </td>
+                                <td class="p-4 align-top text-gray-600">
+                                    <ul class="list-disc list-inside text-xs">
+                                        <li>File Excel Từ điển Core (V1.0)</li>
+                                        <li>Sổ tay hành vi VIMERS</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <!-- Task 3.2 -->
+                            <tr class="hover:bg-orange-50/50 task-row relative">
+                                <td class="p-4 align-top font-mono text-gray-400">3.2</td>
+                                <td class="p-4 align-top relative">
+                                    <div class="phase-connector"></div>
+                                    <div class="font-bold text-gray-800 mb-1">Phỏng vấn & Xây dựng Năng lực Chuyên môn (Func)</div>
+                                    <p class="text-gray-500 text-xs mb-2">Tập trung sâu vào Khối Kỹ thuật & Kinh doanh.</p>
+                                    <div class="grid grid-cols-2 gap-2 mt-2">
+                                        <div class="bg-gray-50 p-2 rounded text-xs border">
+                                            <strong>Nhóm Sales:</strong> Phỏng vấn Mr. Tinh & Mr. Quang.<br>
+                                            <em>Focus:</em> Kỹ năng đàm phán, Consultative Selling.
+                                        </div>
+                                        <div class="bg-gray-50 p-2 rounded text-xs border">
+                                            <strong>Nhóm Factory:</strong> Phỏng vấn Mr. Hiếu & Ms. Yến.<br>
+                                            <em>Focus:</em> QC, An toàn lao động, Vận hành máy.
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4 align-top">
+                                    <div class="flex flex-col gap-2">
+                                        <div class="consultant-tag px-2 py-1 rounded text-xs"><strong>R:</strong> Ms. Yến + Ms. Trà</div>
+                                        <div class="vimid-tag px-2 py-1 rounded text-xs"><strong>C:</strong> Ms. Mai Anh (Sắp xếp)</div>
+                                    </div>
+                                </td>
+                                <td class="p-4 align-top text-gray-600">
+                                    <ul class="list-disc list-inside text-xs">
+                                        <li>Từ điển năng lực chuyên môn (60-80 năng lực)</li>
+                                        <li>Ma trận năng lực (Competency Matrix)</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <!-- Task 3.3 -->
+                            <tr class="hover:bg-orange-50/50 task-row">
+                                <td class="p-4 align-top font-mono text-gray-400">3.3</td>
+                                <td class="p-4 align-top relative">
+                                    <div class="phase-connector"></div>
+                                    <div class="font-bold text-gray-800 mb-1">Workshop Chuẩn hóa (Standardization)</div>
+                                    <p class="text-gray-500 text-xs">Buổi làm việc tập trung để "chốt" cấp độ năng lực cho từng vị trí.</p>
+                                </td>
+                                <td class="p-4 align-top">
+                                    <div class="consultant-tag px-2 py-1 rounded text-xs w-full mb-1"><strong>R:</strong> Ms. Rosie (Facilitator)</div>
+                                    <div class="vimid-tag px-2 py-1 rounded text-xs w-full"><strong>A:</strong> Mr. Trụ (Final Sign-off)</div>
+                                </td>
+                                <td class="p-4 align-top text-gray-600">
+                                    <ul class="list-disc list-inside text-xs">
+                                        <li>Biên bản thống nhất khung năng lực</li>
+                                        <li>Hồ sơ năng lực mẫu (Profiles)</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIEW: PHASE 4 -->
+            <div id="phase4" class="view-section hidden animate-fade-in">
+                 <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-3xl font-display font-bold text-brand-dark">Giai đoạn 4: Hệ thống Tổng Đãi Ngộ (3P Rewards)</h2>
+                        <p class="text-gray-500 mt-2">Phương pháp: <strong>Mercer IPE</strong> (International Position Evaluation).</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-sm font-bold text-green-600">Lead: Mr. Quang Trung (Finance Expert)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Workflow Column -->
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-brand-blue relative">
+                            <div class="absolute top-2 right-2 text-xs font-bold text-gray-300">STEP 1</div>
+                            <h4 class="font-bold text-brand-blue mb-1">Đào tạo & Chấm điểm (Job Evaluation)</h4>
+                            <p class="text-xs text-gray-600 mb-3">Thành lập Hội đồng chấm điểm VIMID.</p>
+                            <div class="bg-gray-50 p-3 rounded text-xs">
+                                <strong>Hoạt động chi tiết:</strong>
+                                <ul class="list-disc list-inside mt-1 space-y-1">
+                                    <li>Đào tạo phương pháp Mercer (1 buổi).</li>
+                                    <li>Chấm điểm vị trí Giám đốc/Trưởng phòng (BOD & Managers).</li>
+                                    <li><strong>Vai trò Mr. Trung:</strong> Giám sát tính khách quan, challenge điểm số ảo.</li>
+                                    <li><strong>Vai trò VIMID:</strong> Tranh luận để bảo vệ tầm quan trọng của vị trí.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-brand-orange relative">
+                            <div class="absolute top-2 right-2 text-xs font-bold text-gray-300">STEP 2</div>
+                            <h4 class="font-bold text-brand-orange mb-1">Benchmarking & Grading (Hệ thống ngạch)</h4>
+                            <p class="text-xs text-gray-600 mb-3">So sánh lương thị trường & Xây dựng dải ngạch.</p>
+                            <div class="bg-gray-50 p-3 rounded text-xs">
+                                <strong>Điểm nhấn kỹ thuật:</strong>
+                                <ul class="list-disc list-inside mt-1 space-y-1">
+                                    <li>Sử dụng dữ liệu lương ngành Sản xuất & Ô tô 2024.</li>
+                                    <li>Phân tích Compa-ratio hiện tại của VIMID (đang trả cao hay thấp?).</li>
+                                    <li>Thiết kế Max-Mid-Min cho từng Grade.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance Column -->
+                    <div class="space-y-4">
+                         <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-green-600 relative">
+                            <div class="absolute top-2 right-2 text-xs font-bold text-gray-300">STEP 3 (CRITICAL)</div>
+                            <h4 class="font-bold text-green-700 mb-1"><i class="fa-solid fa-calculator mr-2"></i>Mô phỏng Tài chính (Financial Simulation)</h4>
+                            <p class="text-xs text-gray-600 mb-3">Bài toán "Tiền đâu?" - Tránh vỡ quỹ lương.</p>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-2 bg-green-50 rounded border border-green-100">
+                                    <i class="fa-solid fa-file-excel text-green-600 text-xl"></i>
+                                    <div class="text-xs">
+                                        <strong>Mô hình Delta:</strong> Tính toán chênh lệch (Delta cost) khi chuyển sang lương mới.
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 bg-red-50 rounded border border-red-100">
+                                    <i class="fa-solid fa-shield-halved text-red-600 text-xl"></i>
+                                    <div class="text-xs">
+                                        <strong>Kịch bản Bảo lưu (Red-Circle):</strong> Xử lý các trường hợp lương hiện tại cao hơn Max khung mới (thường gặp ở Sales lâu năm).
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-purple-600 relative">
+                            <div class="absolute top-2 right-2 text-xs font-bold text-gray-300">STEP 4</div>
+                            <h4 class="font-bold text-purple-700 mb-1">Chính sách Thưởng (P3 - Performance)</h4>
+                            <div class="bg-purple-50 p-3 rounded text-xs mt-2">
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li><strong>Sales Incentive Scheme:</strong> Thưởng theo doanh số lũy tiến (Accelerator).</li>
+                                    <li><strong>Production Bonus:</strong> Thưởng theo sản lượng & Tỷ lệ lỗi (Rejection rate).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PHASE 5 & 6 (Consolidated for brevity in preview) -->
+            <div id="phase5" class="view-section hidden animate-fade-in">
+                 <h2 class="text-3xl font-display font-bold text-brand-dark mb-6">Giai đoạn 5: Công cụ & Số hóa</h2>
+                 <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div>
+                            <div class="text-brand-orange text-4xl mb-2"><i class="fa-solid fa-user-check"></i></div>
+                            <h4 class="font-bold text-lg">Tuyển dụng (TA)</h4>
+                            <p class="text-sm text-gray-500 mb-2">Lead: Ms. Trà</p>
+                            <ul class="text-xs list-disc list-inside text-gray-700 space-y-2">
+                                <li>Bộ câu hỏi phỏng vấn hành vi (BEI) cho 20 vị trí Key.</li>
+                                <li>Bài test chuyên môn Kỹ thuật (phối hợp Mr. Hiếu).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="text-brand-blue text-4xl mb-2"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <h4 class="font-bold text-lg">L&D & Career Path</h4>
+                            <p class="text-sm text-gray-500 mb-2">Lead: Ms. Yến</p>
+                            <ul class="text-xs list-disc list-inside text-gray-700 space-y-2">
+                                <li>Khung lộ trình nghề nghiệp (Career Map) cho khối Nhà máy (Worker -> Specialist).</li>
+                                <li>Biểu mẫu IDP (Individual Development Plan).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="text-gray-700 text-4xl mb-2"><i class="fa-solid fa-database"></i></div>
+                            <h4 class="font-bold text-lg">Dữ liệu Nhân sự (HRIS)</h4>
+                            <p class="text-sm text-gray-500 mb-2">Lead: Ms. Phương Anh</p>
+                            <ul class="text-xs list-disc list-inside text-gray-700 space-y-2">
+                                <li>Chuẩn hóa Master Data (Mã nhân viên, Mã chức danh).</li>
+                                <li>Cấu trúc dữ liệu để import vào Odoo/ERP.</li>
+                            </ul>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            <div id="phase6" class="view-section hidden animate-fade-in">
+                <h2 class="text-3xl font-display font-bold text-brand-dark mb-6">Giai đoạn 6: Go-Live & Đào Tạo</h2>
+                
+                <div class="flex flex-col gap-4">
+                    <!-- Timeline Item -->
+                    <div class="flex gap-4 items-start">
+                        <div class="w-24 pt-2 text-right text-sm font-bold text-gray-500">Tuần 1</div>
+                        <div class="flex-1 bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
+                            <h4 class="font-bold text-red-600">Truyền thông Thay đổi (Townhall)</h4>
+                            <p class="text-sm text-gray-700">Ông Trụ & Ms. Rosie chủ trì. Thông điệp: "Công bằng - Minh bạch - Cơ hội".</p>
+                        </div>
+                    </div>
+                     <!-- Timeline Item -->
+                     <div class="flex gap-4 items-start">
+                        <div class="w-24 pt-2 text-right text-sm font-bold text-gray-500">Tuần 2</div>
+                        <div class="flex-1 bg-white p-4 rounded-lg shadow border-l-4 border-brand-blue">
+                            <h4 class="font-bold text-brand-blue">Đào tạo Quản lý (Train-the-Evaluator)</h4>
+                            <p class="text-sm text-gray-700">Ms. Rosie trực tiếp đứng lớp. Dạy kỹ năng đánh giá nhân viên và phản hồi lương.</p>
+                        </div>
+                    </div>
+                     <!-- Timeline Item -->
+                     <div class="flex gap-4 items-start">
+                        <div class="w-24 pt-2 text-right text-sm font-bold text-gray-500">Tuần 3-6</div>
+                        <div class="flex-1 bg-gray-800 text-white p-4 rounded-lg shadow border-l-4 border-yellow-500">
+                            <h4 class="font-bold text-yellow-500"><i class="fa-solid fa-mask mr-2"></i>Chạy Lương Bóng (Shadow Payroll)</h4>
+                            <p class="text-sm text-gray-300 mt-1">Chạy song song lương cũ & mới trong 1 tháng. Đánh giá tác động thực tế đến túi tiền nhân viên trước khi áp dụng chính thức. Đây là bước quan trọng nhất để tránh khủng hoảng nội bộ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchView(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-fade-in'); // Reset animation
+            });
+            
+            // Show selected view with animation
+            const selected = document.getElementById(viewId);
+            selected.classList.remove('hidden');
+            void selected.offsetWidth; // Trigger reflow
+            selected.classList.add('animate-fade-in');
+
+            // Update Nav Styles
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('bg-brand-orange', 'text-white', 'shadow-md');
+                el.classList.add('text-gray-600', 'hover:bg-gray-50');
+            });
+            
+            // Highlight active button (simple logic for demo)
+            const activeBtn = Array.from(document.querySelectorAll('.nav-item')).find(btn => btn.getAttribute('onclick').includes(viewId));
+            if(activeBtn) {
+                activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-50');
+                activeBtn.classList.add('bg-brand-orange', 'text-white', 'shadow-md');
+            }
+        }
+    </script>
+</body>
+</html>
